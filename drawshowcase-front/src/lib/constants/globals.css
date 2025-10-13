@@ -1,0 +1,27 @@
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+
+/* Your custom variables */
+@layer base {
+  :root {
+    --purple-0: #25015f;
+    --indigo-1: #4F46E5;
+    --indigo-2: #4338CA;
+    --accent: #22D3EE;
+    --surface: #FFFFFF;
+    --background: #F8FAFC;
+    --sageGreen: #A7F3D0;
+    --deepNavy: #1E1B4B;
+    --textGray: #374151;
+    --indigoBase: #6366F1;
+    --background2: #0F172A;
+    --textLight: #E2E8F0;
+    --purpleBlend: #8B5CF6;
+  }
+
+  .dark {
+    --background: #0F172A;
+    --textLight: #E2E8F0;
+    --accent: #8B5CF6;
+  }
+}
