@@ -1,15 +1,16 @@
 <script lang="ts">
-    export let buttonText : string;
+	export let buttonText: string;
+	export let size: string;
+	export let color1: string;
+	export let color2: string;
+	export let dir: string;
 </script>
 
-<button class="btn-fill w-1/2" >{buttonText}</button>
+<button class="btn-f w-{size} bg-gradient-to-{dir} from-{color1} to-{color2}">{buttonText}</button>
+
 
 <style>
-    .btn-fill {
-        padding: 12px 16px;
-        background: #4338CA;
-        color: white;
-        border: none;
-        border-radius: 4px;
-    }
+	.btn-f{
+		border: none;
+	}
 </style>

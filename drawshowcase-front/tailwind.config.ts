@@ -5,9 +5,15 @@ export default {
 	theme: {
 		extend: {
 			animation: {
+				borderBeam: 'border-beam calc(var(--duration)*1s) infinite linear',
 				meteor: 'meteor 5s linear infinite'
 			},
 			keyframes: {
+				borderBeam: {
+					'100%': {
+						'offset-distance': '100%'
+					}
+				},
 				meteor: {
 					'0%': { transform: 'rotate(215deg) translateX(0)', opacity: 1 },
 					'70%': { opacity: 1 },
@@ -30,7 +36,7 @@ export default {
 				background2: 'var(--background2)',
 				textLight: 'var(--textLight)',
 				purpleBlend: 'var(--purpleBlend)'
-			},
+			}
 		}
 	},
 	plugins: {

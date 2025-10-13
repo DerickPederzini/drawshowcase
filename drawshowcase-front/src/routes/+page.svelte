@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BorderBeam from "$lib/components/borderBeam.svelte";
     import Button from "$lib/components/button.svelte";
     const message = "Drawshowcase";
     const user = "Derick";
@@ -22,4 +23,7 @@
 <p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
 
 <button onclick={() => count++} >Incrementar {count} {doubleCount}</button>
-<Button buttonText={"Click"}/>
+
+
+
+<button class="w-10/12 border-2 border-indigo">a</button>
