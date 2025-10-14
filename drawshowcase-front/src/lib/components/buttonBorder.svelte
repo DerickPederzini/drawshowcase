@@ -1,18 +1,15 @@
 <script lang="ts">
-	export let size : string; 
-    export let buttonText : string;
-    export let color : string;
-    export let borderSize : string;
-
+	let { buttonText, onClick } = $props();
 </script>
 
-<button class="btn-b w-{size} border-{borderSize} border-{color}">
+<a
+	href="#"
+	onclick={(e) => {
+		(e.preventDefault(), onClick());
+	}}
+	class=" no-underline hover:underline
+    w-10/12 border-4 border-indigoBase rounded-lg py-3 text-center text-white"
+>
 	{buttonText}
-</button>
-
-
-<style>
-    .btn-b{
-    }
-</style>
+</a>
 

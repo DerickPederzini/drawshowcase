@@ -1,16 +1,20 @@
 <script lang="ts">
-	export let buttonText: string;
-	export let size: string;
-	export let color1: string;
-	export let color2: string;
-	export let dir: string;
+	let { buttonText, onClick } = $props();
 </script>
 
-<button class="btn-f w-{size} bg-gradient-to-{dir} from-{color1} to-{color2}">{buttonText}</button>
-
+<a
+	href="#"
+	onclick={(e) => {
+		(e.preventDefault(), onClick());
+	}}
+	class="btn-f w-10/12 rounded-lg bg-gradient-to-r from-indigo-2 via-indigo-1 to-indigo-2 py-3 text-center no-underline shadow-lg shadow-indigo-2/75"
+	>{buttonText}</a
+>
 
 <style>
-	.btn-f{
+	.btn-f {
 		border: none;
+		text-decoration: none;
+		color: white
 	}
 </style>

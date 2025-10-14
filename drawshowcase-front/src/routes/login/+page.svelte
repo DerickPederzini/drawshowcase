@@ -11,7 +11,7 @@
 
 	function handleClick() {
 		if (browser) {
-			goto('/home', { replaceState: true });
+			goto('/home');
 		}
 	}
 </script>
@@ -21,9 +21,21 @@
 >
 	<Particles className="absolute -z-10 inset-0" refresh={true} />
 	<div
-		class="relative h-fit w-fit rounded-lg border border-gray-700/70 bg-gradient-to-b from-background2 to-gray-800 px-32 py-8"
+		class="
+		shadow-green
+		relative
+		h-fit
+		w-fit
+		rounded-lg
+		border-4
+		border-gray-700/70
+		bg-gradient-to-b
+		via-background2
+		from-deepNavy
+		px-32
+		py-8"
 	>
-		<BorderBeam size={80} duration={5} />
+
 		<form
 			method="POST"
 			action="?/login"
@@ -50,19 +62,8 @@
 					/>
 				</label>
 			</div>
-			<ButtonBorder
-				size={'10/12'}
-				buttonText={'Login'}
-				color={'deepNavy'}
-				borderSize={'2'}
-			/>
-			<!-- <Button
-				size={'10/12'}
-				color1={'deepNavy'}
-				color2={'background2'}
-				dir={'r'}
-				buttonText={message}
-			/> -->
+
+			<Button buttonText={'Login'} onClick={handleClick} />
 		</form>
 	</div>
 </div>
