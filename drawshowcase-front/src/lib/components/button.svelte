@@ -3,11 +3,11 @@
 </script>
 
 <a
-	href="#"
+	href="/"
 	onclick={(e) => {
 		(e.preventDefault(), onClick());
 	}}
-	class="btn-f w-10/12 rounded-lg bg-gradient-to-r from-indigo-2 via-indigo-1 to-indigo-2 py-3 text-center no-underline shadow-lg shadow-indigo-2/75"
+	class="btn-f w-10/12 rounded-lg bg-gradient-to-r from-accent-4 via-accent-1 to-accent-4 py-3 text-center no-underline shadow-lg shadow-accent-1/50"
 	>{buttonText}</a
 >
 

@@ -30,8 +30,8 @@
 		border-4
 		border-gray-700/70
 		bg-gradient-to-b
-		via-background2
-		from-deepNavy
+		via-background
+		from-bg-alt
 		px-32
 		py-8"
 	>
@@ -43,7 +43,7 @@
 			onsubmit={handleClick}
 		>
 			<span
-				class="pointer-events-none bg-gradient-to-b from-indigo-1 to-indigo-2 bg-clip-text text-center text-6xl leading-none font-semibold whitespace-pre-wrap text-transparent dark:from-sageGreen dark:to-indigo-2"
+				class="pointer-events-none bg-gradient-to-b from-indigo-1 to-indigo-2 bg-clip-text text-center text-6xl leading-none font-semibold whitespace-pre-wrap text-transparent dark:from-accent-2 dark:to-accent-1"
 			>
 				Drawshowcase
 			</span>

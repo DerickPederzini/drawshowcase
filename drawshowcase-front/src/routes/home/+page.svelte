@@ -1,6 +1,8 @@
-
 <script>
-    
+	import Navbar from '$lib/components/navbar.svelte';
 </script>
 
-<button>a</button>
+<div class="bg-background2">
+	<Navbar />
+    
+</div>
