@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\deric\\OneDrive\\Área de Trabalho\\Hard_Learning\\Projetos\\DrawingShowcas\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj": {}
+    "C:\\Users\\Lucas\\Desktop\\Personal\\Coding\\Projects\\drawshowcase\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\deric\\OneDrive\\Área de Trabalho\\Hard_Learning\\Projetos\\DrawingShowcas\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj": {
+    "C:\\Users\\Lucas\\Desktop\\Personal\\Coding\\Projects\\drawshowcase\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\deric\\OneDrive\\Área de Trabalho\\Hard_Learning\\Projetos\\DrawingShowcas\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Desktop\\Personal\\Coding\\Projects\\drawshowcase\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj",
         "projectName": "DrawShowcaseAPI",
-        "projectPath": "C:\\Users\\deric\\OneDrive\\Área de Trabalho\\Hard_Learning\\Projetos\\DrawingShowcas\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj",
-        "packagesPath": "C:\\Users\\deric\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\deric\\OneDrive\\Área de Trabalho\\Hard_Learning\\Projetos\\DrawingShowcas\\DrawShowcaseAPI\\obj\\",
+        "projectPath": "C:\\Users\\Lucas\\Desktop\\Personal\\Coding\\Projects\\drawshowcase\\DrawShowcaseAPI\\DrawShowcaseAPI.csproj",
+        "packagesPath": "C:\\Users\\Lucas\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Lucas\\Desktop\\Personal\\Coding\\Projects\\drawshowcase\\DrawShowcaseAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\deric\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -44,7 +43,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -96,10 +96,6 @@
               "target": "Package",
               "version": "[17.14.1, )"
             },
-            "Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[6.4.0, )"
-            },
             "xunit": {
               "target": "Package",
               "version": "[2.9.3, )"
@@ -130,7 +126,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.300/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\Lucas\\.dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

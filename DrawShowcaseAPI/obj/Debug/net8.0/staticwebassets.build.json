@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "T2+onhkC0cv+bc9lGRNfqPRuxiHJDVj6viv4Et+F7vE=",
-  "Source": "DrawShowcaseAPI",
-  "BasePath": "_content/DrawShowcaseAPI",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"PNQJmmTxql7ZDFUUD0FrsH2q540ant8Bwuua267iYSA=","Source":"DrawShowcaseAPI","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

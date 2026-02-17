@@ -3,9 +3,12 @@ using DrawShowcaseAPI.Data;
 using DrawShowcaseAPI.Data.DTOs;
 using DrawShowcaseAPI.Helpers;
 using DrawShowcaseAPI.Models;
+using DrawShowcaseAPI.Models.Helpers;
 using DrawShowcaseAPI.Repositories.Interfaces;
+using DrawShowcaseAPI.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DrawShowcaseAPI.Controllers
 {
@@ -16,86 +19,44 @@ namespace DrawShowcaseAPI.Controllers
 
         private readonly ArtDbContext _context;
         private readonly IMapper _mapper;
+        private readonly IArtService _artService;
+        
         private readonly IArtRepository _repository;
         private readonly IArtistRepository _artistRepository;
 
-        public ArtController(ArtDbContext context, IMapper mapper, IArtRepository repository, IArtistRepository artistRepository) {
+        public ArtController(ArtDbContext context, IMapper mapper, IArtRepository repository, IArtistRepository artistRepository, IArtService artService) {
             _context = context;
             _mapper = mapper;
             _repository = repository;
             _artistRepository = artistRepository;
+            _artService = artService;
         }
 
         [HttpPost]
-        public async Task<IActionResult> createArt([FromBody] CreateArtDTO createArtDTO) {
-
+        public async Task<IActionResult> createArt([FromBody] CreateArtRequestDTO createArtDTO) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
             }
 
-
-            var art = _mapper.Map<Art>(createArtDTO);
-
-
-            if (! await _artistRepository.ArtistExists(art.ArtistId)) {
-                return BadRequest("Artist does not exist");
-            }
-
-            art = await _repository.AddAsync(art);
-                
-            return CreatedAtAction(nameof(GetArtById), new {id = art.Id}, _mapper.Map<CreateArtDTO>(art));
-        }
-
-        [HttpPost("name")]
-        public async Task<IActionResult> createArtWithArtistName([FromBody] CreateArtDTOWithArtistName createArtDTO) {
-
-            if (!ModelState.IsValid) {
-                return BadRequest(ModelState);
-            }
-
-
-            var art = _mapper.Map<Art>(createArtDTO);
+            var art = await _artService.CreateArtAsync(createArtDTO);
             
-            if (! await _artistRepository.ArtistExists(art.ArtistId)) {
-                return BadRequest("Artist does not exist");
-            }
-
-            _context.Add(art);
-            var artist = await _context.Artists.FirstOrDefaultAsync(e => e.name.Contains(createArtDTO.artistName));
-            if (artist != null) {
-                art.Artist = artist;    
-            }
-            await _context.SaveChangesAsync();
-
             return CreatedAtAction(nameof(GetArtById), new {id = art.Id}, _mapper.Map<CreateArtDTO>(art));
         }
-
 
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetArtById ([FromRoute] int id) {
-            var art = await _repository.GetByIdAsync(id);
-            if (art == null) {
-                NotFoundResult notFoundResult = NotFound();
-                return notFoundResult; 
-            }
-            var artDTO = _mapper.Map<ArtDTO>(art);
-
-            return Ok(artDTO);
+            var art = await _artService.GetArtByIdAsync(id);
+            return Ok(art);
         }
 
-
-
         [HttpGet]
-        public async Task<IActionResult> getAllArt([FromQuery] QueryObject queryObject) {
+        public async Task<IActionResult> getAllArt([FromQuery] QueryObject? queryObject) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
             }
+            var arts = await _artService.GetAllArtAsync(queryObject);
 
-            var arts = await _repository.GetAllAsync(queryObject);
-
-            var artDTOs = arts.Select(s => _mapper.Map<ArtDTO>(s)).ToList  ();
-
-            return Ok(artDTOs);
+            return Ok(arts);
         }
 
     }

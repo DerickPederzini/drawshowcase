@@ -14,7 +14,6 @@ namespace DrawShowcaseAPI.Data.DTOs {
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public Visibility visibility { get; set; }
         public string? description { get; set; }
-        public List<Categories>? categories { get; set; }
 
 
     }

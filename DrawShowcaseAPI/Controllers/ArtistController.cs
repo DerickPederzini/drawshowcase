@@ -32,7 +32,7 @@ namespace DrawShowcaseAPI.Controllers
             }
 
             var artist = await _artistService.CreateArtistAsync(createArtistDTO);
-            return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<CreateArtistDTO>(artist));
+            return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<ArtistDTO>(artist));
         }
 
         [HttpPost("categories")]
@@ -44,7 +44,7 @@ namespace DrawShowcaseAPI.Controllers
 
             var artist = await _artistService.CreateArtistWithCategoriesAsync(createArtistDTO);
 
-            return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<CreateArtistDTO>(artist));
+            return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<ArtistDTO>(artist));
         }
 
 

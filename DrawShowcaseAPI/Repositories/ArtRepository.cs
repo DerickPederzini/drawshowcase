@@ -2,9 +2,11 @@
 using DrawShowcaseAPI.Data.DTOs;
 using DrawShowcaseAPI.Helpers;
 using DrawShowcaseAPI.Models;
+using DrawShowcaseAPI.Models.Helpers;
 using DrawShowcaseAPI.Repositories.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DrawShowcaseAPI.Repositories
 {
@@ -22,21 +24,44 @@ namespace DrawShowcaseAPI.Repositories
             var Artist = await _context.Artists.FindAsync(art.ArtistId);
             art.Artist = Artist;
             await _context.SaveChangesAsync();
+            
+            
             return art;
         }
 
-        public async Task<List<Art>> GetAllAsync(QueryObject query) {
+        public async Task<List<Art>> GetAllAsync(QueryObject? query) {
             var arts = _context.Arts
                 .Include(a => a.Artist)
                 .Include(c => c.categories)
+                .ThenInclude(ca => ca.Categories)
                 .AsQueryable();
+            
+            
+            if (query != null) {
+                if (!string.IsNullOrEmpty(query.artName)) {
+                    arts = arts.Where(s => s.title.Contains(query.artName));
+                }
+                
+                if (!string.IsNullOrEmpty(query.artistName)) {
+                    arts = arts.Where(s => s.Artist.name.Contains(query.artistName));
+                }
+                
+                if (!string.IsNullOrEmpty(query.text)) {
+                    arts = arts.Where(s => s.title.Contains(query.text)).Where(s => s.Artist.name.Contains(query.text));
+                }
 
-            if (!string.IsNullOrEmpty(query.name)) {
-                arts = arts.Where(s => s.title.Contains(query.name));
-            }
+                // if (query.start != null) {
+                //     arts = arts.Where(s => s.)
+                // }
 
-            if (query.Categories != null) {
-                arts = arts.Where(a => a.categories.Any(c => query.Categories.Contains(c.Categories)));
+                // if (query.end != DateTime.Now) {
+                //     arts = arts
+                // }
+                
+                if (query.Categories != null) {
+                    arts = arts.Where(a => a.categories.Any(c => query.Categories.Contains(c.categoryId)));
+                }
+                
             }
                 
             return await arts.ToListAsync();

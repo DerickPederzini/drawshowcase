@@ -10,7 +10,6 @@ namespace DrawShowcaseAPI.Profiles {
             CreateMap<Artist, ArtistDTO>();
             CreateMap<ArtistDTO, Artist>();
             CreateMap<CreateArtistDTO, Artist>();
-            CreateMap<Artist, CreateArtistDTO>();
             CreateMap<UpdateArtistDTO, Artist>();
             CreateMap<Artist, UpdateArtistDTO>();
         
