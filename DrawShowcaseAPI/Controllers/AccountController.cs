@@ -1,9 +1,6 @@
 ﻿using DrawShowcaseAPI.Data.DTOs;
-using DrawShowcaseAPI.Models;
-using DrawShowcaseAPI.Service.Interfaces;
-using Microsoft.AspNetCore.Identity;
+using DrawShowcaseAPI.Users.Interfaces;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace DrawShowcaseAPI.Controllers {
 

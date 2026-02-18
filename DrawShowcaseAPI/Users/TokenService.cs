@@ -1,11 +1,11 @@
-﻿using DrawShowcaseAPI.Models;
-using DrawShowcaseAPI.Service.Interfaces;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using DrawShowcaseAPI.Models;
+using DrawShowcaseAPI.Users.Interfaces;
+using Microsoft.IdentityModel.Tokens;
 
-namespace DrawShowcaseAPI.Service {
+namespace DrawShowcaseAPI.Users {
     public class TokenService : ITokenService {
 
         private readonly IConfiguration _config;
@@ -13,7 +13,10 @@ namespace DrawShowcaseAPI.Service {
 
         public TokenService(IConfiguration configuration) {
             _config = configuration;
-            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:Secret"]));
+            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:Secret"]!));
+            Console.WriteLine(_config["JWT:Secret"]);
+            Console.WriteLine(_config["JWT:Issuer"]);
+            Console.WriteLine(_config["JWT:Secret"]);
         }
 
         public string createToken(Account account) {

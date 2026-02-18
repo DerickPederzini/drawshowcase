@@ -4,11 +4,11 @@ using DrawShowcaseAPI.Repositories;
 using DrawShowcaseAPI.Repositories.Interfaces;
 using DrawShowcaseAPI.Service;
 using DrawShowcaseAPI.Service.Interfaces;
+using DrawShowcaseAPI.Users;
+using DrawShowcaseAPI.Users.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,6 +34,8 @@ builder.Services.AddScoped<ICategoryArtRepository, CategoryArtRepository>();
 builder.Services.AddScoped<IArtistService, ArtistService>();
 builder.Services.AddScoped<IArtService, ArtService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IRegisterService, RegisterService>();
+builder.Services.AddScoped<ILoginService, LoginService>();
 
 builder.Services.AddIdentity<Account, IdentityRole>(options => {
     options.Password.RequireDigit = true;
@@ -56,7 +58,7 @@ builder.Services.AddAuthentication(options => {
         ValidAudience = builder.Configuration["JWT:Audience"],
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey (
-            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:SigningKey"] ?? string.Empty))
+            System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:Secret"]!))
     };
 });
 

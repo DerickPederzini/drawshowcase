@@ -1,10 +1,10 @@
 ﻿using DrawShowcaseAPI.Data.DTOs;
 using DrawShowcaseAPI.Models;
-using DrawShowcaseAPI.Service.Interfaces;
+using DrawShowcaseAPI.Users.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace DrawShowcaseAPI.Service;
+namespace DrawShowcaseAPI.Users;
 
 public class LoginService : ILoginService {
     

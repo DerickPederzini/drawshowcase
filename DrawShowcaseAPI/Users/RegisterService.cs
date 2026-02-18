@@ -1,9 +1,9 @@
 ﻿using DrawShowcaseAPI.Data.DTOs;
 using DrawShowcaseAPI.Models;
-using DrawShowcaseAPI.Service.Interfaces;
+using DrawShowcaseAPI.Users.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
-namespace DrawShowcaseAPI.Service;
+namespace DrawShowcaseAPI.Users;
 
 public class RegisterService : IRegisterService{
     private readonly UserManager<Account> _userManager;

@@ -1,6 +1,6 @@
 ﻿using DrawShowcaseAPI.Models;
 
-namespace DrawShowcaseAPI.Service.Interfaces {
+namespace DrawShowcaseAPI.Users.Interfaces {
     public interface ITokenService {
         string createToken(Account account);
     }

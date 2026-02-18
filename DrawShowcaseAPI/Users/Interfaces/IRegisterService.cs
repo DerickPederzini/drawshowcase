@@ -1,6 +1,6 @@
 ﻿using DrawShowcaseAPI.Data.DTOs;
 
-namespace DrawShowcaseAPI.Service.Interfaces;
+namespace DrawShowcaseAPI.Users.Interfaces;
 
 public interface IRegisterService {
     Task<NewUserDTO> Register(RegisterDTO register);
