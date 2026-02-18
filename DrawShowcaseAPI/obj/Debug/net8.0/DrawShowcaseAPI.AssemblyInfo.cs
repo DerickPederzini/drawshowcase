@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("fdbbf4f8-bbd3-45fc-b058-a6851061aaf5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+67c4eb1f5a3871ee5874f65243a3abd7be0f4589")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f194e70ae8c436faf60f8418cda4fb00368391d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

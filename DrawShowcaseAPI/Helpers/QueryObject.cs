@@ -9,6 +9,8 @@ namespace DrawShowcaseAPI.Helpers {
         public DateTime? end {  get; set; } = DateTime.Now;
         public string? text { get; set; } = null;
         public List<int>? Categories { get; set; } = null;
+        public int PageNumber  {  get; set; } = 1;
+        public int PageSize {  get; set; } = 20;
 
 
     }

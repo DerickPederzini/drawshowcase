@@ -63,8 +63,10 @@ namespace DrawShowcaseAPI.Repositories
                 }
                 
             }
+            
+            var skipNumber = (query.PageNumber - 1) * query.PageSize; 
                 
-            return await arts.ToListAsync();
+            return await arts.Skip(skipNumber).Take(query.PageSize).ToListAsync();
         }
 
         public async Task<Art?> GetByIdAsync(int id) {

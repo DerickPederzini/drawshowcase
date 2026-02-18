@@ -11,39 +11,23 @@ namespace DrawShowcaseAPI.Controllers {
     [Route("[controller]")]
     public class AccountController : ControllerBase {
 
-        private readonly UserManager<Account> _userManager;
-        private readonly ITokenService _tokenService;
-        private readonly SignInManager<Account> _signInManager;
+        private readonly ILoginService _loginService;
+        private readonly IRegisterService _registerService;
 
-        public AccountController(UserManager<Account> userManager, ITokenService tokenService, SignInManager<Account> signInManager) {
-            _userManager = userManager;
-            _tokenService = tokenService;
-            _signInManager = signInManager;
+        public AccountController(IRegisterService registerService, ILoginService loginService) {
+            _loginService = loginService;
+            _registerService = registerService;
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginDTO login) {
+        public async Task<IActionResult> Login([FromBody] LoginDTO loginDto) {
             try {
                 if (!ModelState.IsValid)
                     return BadRequest(ModelState);
 
-                var user = await _userManager.Users.FirstOrDefaultAsync(v => v.UserName == login.UserName);
-
-                if (user == null) 
-                    return Unauthorized("Invalid username!");
-
-                var result = await _signInManager.CheckPasswordSignInAsync(user, login.Password, false);
-
-                if (!result.Succeeded) 
-                    return Unauthorized("Username not found and or Password incorrect.");
-
-                return Ok(
-                    new NewUserDTO() {
-                        UserName = login.UserName,
-                        Email = user.Email,
-                        Token = _tokenService.createToken(user)
-                    }
-                );
+                var user = await _loginService.Login(loginDto);
+                
+                return Ok(user);
 
             }
             catch (Exception ex) {
@@ -51,35 +35,18 @@ namespace DrawShowcaseAPI.Controllers {
             }
         }  
 
-        [HttpPost]
-        public async Task<IActionResult> Register([FromBody] RegisterDTO registerDTO) {
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterDTO registerDto) {
             try {
                 if (!ModelState.IsValid) 
                     return BadRequest(ModelState);
-
-                var appUser = new Account {
-                    UserName = registerDTO.Username,
-                    Email = registerDTO.Email,
-                };
-
-                var createUser = await _userManager.CreateAsync(appUser, registerDTO.Password);
-
-                if (createUser.Succeeded) {
-                    var roleResult = await _userManager.AddToRoleAsync(appUser, "User");
-                    if (roleResult.Succeeded) {
-
-                        return Ok(new NewUserDTO() {
-                            UserName = appUser.UserName,
-                            Email = appUser.Email,
-                            Token = _tokenService.createToken(appUser)
-                        });
-                    }
-                    return StatusCode(500, roleResult.Errors);
-                }
-                return StatusCode(500, createUser.Errors);
+                        
+                var user = await _registerService.Register(registerDto);
+                
+                return Ok(user);
             }
             catch (Exception ex) {
-                return StatusCode(500, ex);
+                return StatusCode(500, ex.Message);
             }
 
         }

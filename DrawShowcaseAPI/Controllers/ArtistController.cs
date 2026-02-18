@@ -5,6 +5,7 @@ using DrawShowcaseAPI.Helpers;
 using DrawShowcaseAPI.Models;
 using DrawShowcaseAPI.Repositories.Interfaces;
 using DrawShowcaseAPI.Service.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,6 +26,7 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> createArtist([FromBody] CreateArtistDTO createArtistDTO) {
 
             if (!ModelState.IsValid) {
@@ -36,6 +38,7 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpPost("categories")]
+        [Authorize]
         public async Task<IActionResult> createArtistWithCategory([FromBody]CreateArtistDTO createArtistDTO) {
 
             if (!ModelState.IsValid) {
@@ -49,6 +52,7 @@ namespace DrawShowcaseAPI.Controllers
 
 
         [HttpPut("{id:int}")]
+        [Authorize]
         public async Task<IActionResult> updateArtist([FromBody] UpdateArtistDTO updateArtistDTO,[FromRoute] int id) {
 
             if (!ModelState.IsValid) {
@@ -63,6 +67,7 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [Authorize]
         public async Task<IActionResult> GetArtistById ([FromRoute] int id) {
             var artist = await _artistService.GetArtistByIdAsync(id);
             if (artist == null) {
@@ -72,6 +77,7 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> getAllArtists([FromQuery] QueryObject queryObject) {
             var artists = await _artistService.GetAllArtistsAsync(queryObject);
             return Ok(artists);

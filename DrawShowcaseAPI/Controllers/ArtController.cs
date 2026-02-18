@@ -6,6 +6,7 @@ using DrawShowcaseAPI.Models;
 using DrawShowcaseAPI.Models.Helpers;
 using DrawShowcaseAPI.Repositories.Interfaces;
 using DrawShowcaseAPI.Service.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -33,6 +34,7 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> createArt([FromBody] CreateArtRequestDTO createArtDTO) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
@@ -44,12 +46,14 @@ namespace DrawShowcaseAPI.Controllers
         }
 
         [HttpGet("{id:int}")]
+        [Authorize]
         public async Task<IActionResult> GetArtById ([FromRoute] int id) {
             var art = await _artService.GetArtByIdAsync(id);
             return Ok(art);
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> getAllArt([FromQuery] QueryObject? queryObject) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);

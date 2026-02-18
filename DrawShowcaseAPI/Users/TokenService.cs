@@ -13,13 +13,13 @@ namespace DrawShowcaseAPI.Service {
 
         public TokenService(IConfiguration configuration) {
             _config = configuration;
-            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:SigningKey"]));
+            _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:Secret"]));
         }
 
         public string createToken(Account account) {
             var claims = new List<Claim> {
-                new Claim(JwtRegisteredClaimNames.Email, account.Email),
-                new Claim(JwtRegisteredClaimNames.GivenName, account.UserName),
+                new (JwtRegisteredClaimNames.Email, account.Email),
+                new (JwtRegisteredClaimNames.GivenName, account.UserName),
             };
 
             var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);
