@@ -27,25 +27,24 @@ namespace DrawShowcaseAPI.Controllers
 
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> createArtist([FromBody] CreateArtistDTO createArtistDTO) {
+        public async Task<IActionResult> createArtist([FromBody] CreateArtistDTO createArtistDto) {
 
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
             }
 
-            var artist = await _artistService.CreateArtistAsync(createArtistDTO);
+            var artist = await _artistService.CreateArtistAsync(createArtistDto);
             return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<ArtistDTO>(artist));
         }
 
         [HttpPost("categories")]
         [Authorize]
-        public async Task<IActionResult> createArtistWithCategory([FromBody]CreateArtistDTO createArtistDTO) {
-
+        public async Task<IActionResult> createArtistWithCategory([FromBody] CreateArtistDTO createArtistDto) {
             if (!ModelState.IsValid) {
                 return BadRequest(ModelState);
             }
 
-            var artist = await _artistService.CreateArtistWithCategoriesAsync(createArtistDTO);
+            var artist = await _artistService.CreateArtistWithCategoriesAsync(createArtistDto);
 
             return CreatedAtAction(nameof(GetArtistById), new {id = artist.Id}, _mapper.Map<ArtistDTO>(artist));
         }

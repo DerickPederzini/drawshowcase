@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7942de1b5363791d6e0f9eabe80814de7835dfc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+27709660ae675bfbe61f8ebf9a97e2ccc4de8d7b")]
 [assembly: System.Reflection.AssemblyProductAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DrawShowcaseAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

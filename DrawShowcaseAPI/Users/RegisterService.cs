@@ -16,7 +16,6 @@ public class RegisterService : IRegisterService{
         _userManager = userManager;
         _tokenService = tokenService;
         _signInManager = signInManager;
-        
     }
     
     public async Task<NewUserDTO> Register(RegisterDTO register) {

@@ -25,7 +25,6 @@ namespace DrawShowcaseAPI.Controllers {
                 var user = await _loginService.Login(loginDto);
                 
                 return Ok(user);
-
             }
             catch (Exception ex) {
                 return StatusCode(500, ex.Message);

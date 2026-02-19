@@ -18,11 +18,9 @@ public class LoginService : ILoginService {
         _userManager = userManager;
         _tokenService = tokenService;
         _signInManager = signInManager;
-        
     }
 
     public async Task<NewUserDTO> Login(LoginDTO login) {
-        
         var user = await _userManager.Users.FirstOrDefaultAsync(v => v.UserName == login.UserName);
 
         if (user == null) 
